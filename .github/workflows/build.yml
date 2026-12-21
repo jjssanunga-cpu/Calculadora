@@ -56,8 +56,7 @@ jobs:
           fi
 
       - name: Build APK with Buildozer
-        run: |
-          yes | buildozer -v android debug
+        run: buildozer -v android debug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
