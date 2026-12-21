@@ -58,6 +58,7 @@ jobs:
       - name: Build APK with Buildozer
         run: |
           rm -rf .buildozer/android/platform/build-*/build/venv
+          sed -i 's/pip install -U pip/true/g' .buildozer/android/platform/python-for-android/pythonforandroid/build.py
           buildozer -v android debug
 
       - name: Upload APK artifact
